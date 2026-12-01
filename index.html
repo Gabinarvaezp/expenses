@@ -586,6 +586,22 @@ select.dash-select, .ex-range .dash-select { min-width: 190px; font-size: 15px; 
 .ex-al.bad .tx b { color: #A8362F; }
 .ex-al-empty { font-size: 13.5px; color: var(--ex-muted); }
 @container (max-width: 760px) { .ex-fund-main .big { font-size: 36px; } .ex-fund-next { width: 100%; box-sizing: border-box; } .ex-alerts { grid-column: span 12; } .ex-fund-facts { grid-template-columns: 1fr 1fr; } }
+
+/* savings list: clean rows with progress bars */
+.ex-dg-list.ex-sv-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 18px; padding: 4px 20px; }
+.ex-sv-row { padding: 16px 0; border-top: 1px solid #F2EEE8; }
+.ex-sv-row:first-child { border-top: 0; }
+.ex-sv-row .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.ex-sv-row .nm b { display: block; font-size: 15.5px; }
+.ex-sv-row small { display: block; font-size: 12.5px; color: var(--ex-muted); margin-top: 3px; }
+.ex-sv-row .amt { text-align: right; white-space: nowrap; }
+.ex-sv-row .amt b { font-size: 17px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ex-sv-bar { height: 8px; border-radius: 6px; background: #F1EEE8; overflow: hidden; margin-top: 10px; }
+.ex-sv-bar > div { height: 100%; border-radius: 6px; background: var(--sg-col, var(--accent)); }
+.ex-dg-dots[hidden] { display: none; }
+.ex-dg-bar { height: 8px; border-radius: 6px; }
+.ex-dg-bar > div { border-radius: 6px; }
+@container (max-width: 760px) { .ex-dg-list.ex-sv-list { padding: 2px 16px; } }
 </style>
 </head>
 <body>
@@ -1646,7 +1662,7 @@ window.exDebtGlance = function (who, opts) {
       const start = x.payments && x.payments.length ? x.payments.map((q) => q.month).sort()[0] : x.schedule[0].month;
       const first = start < x.schedule[0].month ? start : x.schedule[0].month;
       const months = []; for (let m = first; m <= x.cuota_done && months.length < 36; m = add(m, 1)) months.push(m);
-      const dots = el('div', 'ex-dg-dots');
+      const dots = el('div', 'ex-dg-dots'); dots.hidden = true;
       months.forEach((m) => {
         const paidM = (x.payments || []).filter((q) => q.month === m).reduce((a, q) => a + q.amount, 0);
         const st = paidM >= x.cuota - 0.5 ? 'paid' : (m === pl.month ? 'now' : (m < pl.month ? 'miss' : ''));
@@ -1716,30 +1732,25 @@ window.exSaveGlance = function (who) {
   card.append(head);
 
   const list = el('div', 'ex-dg-list');
-  const item = (name, savedUsd, savedCop, monUsd, monCop, start, active, auto) => {
-    const r = el('div', 'ex-dg-debt');
-    const top = el('div', 'ex-dg-top'); const nm = el('span', 'nm', name);
-    const amt = el('b', 'amt', big(savedUsd, savedCop)); top.append(nm, amt); r.append(top);
-    const chips = el('div', 'ex-dg-chips');
-    chips.append(el('span', 'chip pay', big(monUsd, monCop) + ' / month'));
-    chips.append(el('span', 'chip' + (active ? ' ok' : ''), active ? (auto ? 'Automatic' : 'Monthly') : 'Stopped'));
-    if (start) chips.append(el('span', 'chip', 'Since ' + monY(start)));
-    if (cop) chips.append(el('span', 'chip', '≈ ' + usd0(savedUsd) + ' saved'));
-    r.append(chips);
-    if (start && nowM && start <= nowM) {
-      const dots = el('div', 'ex-dg-dots'); const months = [];
-      for (let m = start; m <= add(nowM, 5) && months.length < 12; m = add(m, 1)) months.push(m);
-      months.forEach((m) => { const dt = el('span', 'dot ' + (m <= nowM && active ? 'paid' : '')); dt.title = monY(m); dt.append(el('i', '', mon(m)[0])); dots.append(dt); });
-      r.append(dots);
-    }
-    list.append(r);
+  const entries = [];
+  const item = (name, savedUsd, savedCop, monUsd, monCop, start, active, auto) => entries.push({ name, savedUsd, savedCop, monUsd, monCop, start, active, auto });
+  const render = () => {
+    const mx = Math.max(1, ...entries.map((x) => x.savedUsd || 0));
+    entries.forEach((x) => {
+      const r = el('div', 'ex-sv-row');
+      const top = el('div', 'top'); const nm = el('div', 'nm'); nm.append(el('b', '', x.name), el('small', '', big(x.monUsd, x.monCop) + ' a month · ' + (x.active ? (x.auto ? 'automatic' : 'monthly') : 'stopped') + (x.start ? ' · since ' + monY(x.start) : '')));
+      const amt = el('div', 'amt'); amt.append(el('b', '', big(x.savedUsd, x.savedCop))); if (cop) amt.append(el('small', '', '≈ ' + usd0(x.savedUsd)));
+      top.append(nm, amt);
+      const bar = el('div', 'ex-sv-bar'); const f = el('div'); f.style.width = Math.max(2, (x.savedUsd || 0) / mx * 100) + '%'; bar.append(f);
+      r.append(top, bar); list.append(r);
+    });
   };
   if (mine) {
     const start = rows.filter((r) => r.person === who && r.month.length === 7).map((r) => r.month).sort()[0];
     item('Cozy House (my part)', mine.balance_usd, mine.balance_cop, cozyMonthlyUsd, cozyMonthlyCop, start, true, cozyPlan ? cozyPlan.automatic : true);
   }
   pots.forEach((x) => item(x.name, x.saved || 0, x.saved_cop, x.monthly || 0, x.monthly_cop, x.start_month, x.active, true));
-  card.append(list);
+  render(); list.classList.add('ex-sv-list'); card.append(list);
   return card;
 };
 
