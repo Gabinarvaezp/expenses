@@ -108,6 +108,61 @@ def overview(rows, sav, debts, person, period):
     T['pots'] = list(T['pots'].values())
     return T
 
+def should_have_html(sav, debts, person, period, year_mode, upto, inper):
+    """'What you should have': the Cozy House balance (start + every deposit/withdrawal), each personal savings pot
+    (its monthly amount summed from its start month), the total, and this period's Cozy House deposit vs. the plan."""
+    gab = person == 'Gabby'
+    end = period + '-12' if year_mode else period
+    rate = next((float(x['rate']) for x in reversed(upto) if x.get('rate')), 4000.0)
+    def money(u, c=None):
+        return (usd(u) + (f' <span style="font-weight:400;color:{MUTED};font-size:12px;">&asymp; {cop(c)}</span>' if gab and c is not None else ''))
+    def row(label, val, cap, color=TEXT, big=False):
+        return (f'<tr><td style="padding:10px 0 0;font-size:14px;font-weight:700;color:{TEXT};">{label}</td>'
+                f'<td align="right" style="padding:10px 0 0;font-size:{"20" if big else "16"}px;font-weight:800;color:{color};white-space:nowrap;">{val}</td></tr>'
+                f'<tr><td colspan="2" style="font-size:12px;color:#5D6470;padding:2px 0 10px;border-bottom:1px solid #EEF0F3;line-height:1.45;">{cap}</td></tr>')
+    # Cozy House fund
+    cz_u = sum(float(x['amount_usd']) for x in upto); cz_c = sum(float(x['amount_cop']) for x in upto)
+    start = [x for x in upto if x['kind'] == 'Starting balance']
+    st_txt = (cop(sum(float(x['amount_cop']) for x in start)) if gab else usd0(sum(float(x['amount_usd']) for x in start)))
+    dep = [x for x in inper if x['kind'] in ('Monthly saving', 'Extra saving')]
+    wd = [x for x in inper if x['kind'] == 'Withdrawal']
+    f = (lambda xs: cop(sum(float(x['amount_cop']) for x in xs))) if gab else (lambda xs: usd0(sum(float(x['amount_usd']) for x in xs)))
+    span = 'this year' if year_mode else f'in {mname(period)}'
+    cap = f'Started with {st_txt}' if start else ''
+    cap += (' &middot; ' if cap else '') + (f'put in <b style="color:{DOWN};">+{f(dep)}</b> {span}' if dep else f'nothing put in {span}')
+    if wd: cap += f' &middot; took out {f([dict(x, amount_cop=-float(x["amount_cop"]), amount_usd=-float(x["amount_usd"])) for x in wd])}'
+    pl = next((x for x in sav.get('plan', []) if x['person'] == person), None)
+    if pl and not year_mode:
+        planned = float(pl['monthly']); cur = pl.get('currency') == 'COP'
+        got = sum(float(x['amount_cop'] if cur else x['amount_usd']) for x in dep if x['kind'] == 'Monthly saving')
+        fmt = cop if cur else usd0
+        if got < planned - 0.5:
+            cap += f'<br>Plan is {fmt(planned)} a month: <b style="color:{UP};">{fmt(planned - got)} below plan</b> this month'
+        else:
+            cap += f'<br>Plan is {fmt(planned)} a month: <b style="color:{DOWN};">on plan</b>'
+    rows_html = row('Cozy House fund', money(cz_u, cz_c), cap, DOWN)
+    tot_u, tot_c = cz_u, cz_c
+    # personal savings pots
+    for pt in debts.get('pots', []):
+        if pt.get('person') != person or pt['start_month'] > end: continue
+        stop = min(end, pt['end_month']) if pt.get('end_month') else end
+        m, n, v = pt['start_month'], 0, 0.0
+        while m <= stop:
+            v += pot_at(pt, m); n += 1
+            y, mo = int(m[:4]), int(m[5:]) + 1
+            m = f'{y + (mo > 12)}-{(mo - 1) % 12 + 1:02d}'
+        is_cop = pt.get('currency') == 'COP'
+        u = v / rate if is_cop else v
+        mon = cop(pot_at(pt, stop)) if is_cop else usd0(pot_at(pt, stop))
+        cap_p = f'{mon} a month since {mname(pt["start_month"])} &middot; {n} month{"s" if n != 1 else ""}' + ('' if pt.get('active', True) else ' &middot; stopped')
+        rows_html += row(e(pt['name']), money(u, v if is_cop else None), cap_p, PURPLE)
+        tot_u += u; tot_c += v if is_cop else v * rate
+    head = (f'<div style="font-size:12px;color:{MUTED};">Total you should have saved as of {"the end of " + period if year_mode else mname(period)}</div>'
+            f'<div style="font-size:28px;font-weight:800;color:{DOWN};margin-top:2px;">{usd(tot_u)}</div>'
+            + (f'<div style="font-size:12px;color:{MUTED};margin-top:2px;">&asymp; {cop(tot_c)}</div>' if gab else ''))
+    return card('What You Should Have', head + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">{rows_html}</table>',
+                'Check these against your bank accounts')
+
 def wrapped_html(rows, sav, debts, person, year):
     """Year in review, Spotify Wrapped style: big colorful cards, one fact each."""
     hh = person == 'Household'
@@ -374,6 +429,8 @@ def main():
                       f'<tr><td colspan="2" style="font-size:12px;color:#5D6470;padding:2px 0 10px;border-bottom:1px solid #EEF0F3;">{note}</td></tr>')
         title_s = 'Cozy House Savings' if person == 'Household' else f'{person}’s Savings'
         savings_html = card(title_s, head + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:8px;">{lines}</table>')
+        if person != 'Household':
+            savings_html = should_have_html(sav, debts, person, month, year_mode, upto, inper)
 
     # heatmap
     hm = [m for m in months if m[:4] == month][-6:] if year_mode else months[-4:]
@@ -552,6 +609,7 @@ def main():
   {'' if wrapped_block else kpis}
   {overview_html}
   {debts_html}
+  {savings_html}
   {card('Spending by Category', pie, 'Daily spending ' + span, center=True)}
   {card('Month by Month', monthly, 'Total spent each month' + ('' if year_mode else ' · ' + mname(month) + ' in color'), center=True)}
   {analysis_html}
@@ -561,7 +619,6 @@ def main():
   {card('Income', rows_html(sorted(S['income_rows'], key=lambda r: (r['month'], -r['amount_usd'])), who)) if (S['income_rows'] and not who) else ''}
   {card('Monthly Bills', rows_html(fixed, who) if fixed else f'<div style="font-size:13px;color:{MUTED};">No monthly bills this month</div>', 'Automatic debits and monthly bills' + (f' &middot; {money(S["fixed"])} in total' if fixed else ''))}
   {free_html}
-  {savings_html}
   {button}
   <tr><td style="padding:0 24px 20px;font-size:11px;color:{MUTED};line-height:1.5;text-align:center;">Built from your iPhone expense notes.{rate_note}</td></tr>
 </table></td></tr></table></body></html>'''
