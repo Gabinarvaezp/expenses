@@ -585,7 +585,7 @@ def email_html(plan, who, url):
     if t['goals']: together += tbl(goals_rows(t))
     if t['debts']: together += tbl(debts_rows(t))
     body += card('Together · Cozy House', together)
-    return f"""<!doctype html><html><body style="margin:0;padding:0;background:#F1F2F4;font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;">
+    return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><style>:root{{color-scheme:light only;supported-color-schemes:light;}}</style></head><body style="margin:0;padding:0;background:#F1F2F4;color:#2F3542;font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F2F4;"><tr><td align="center" style="padding:20px 12px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
 <tr><td style="padding:4px 0 16px;"><div style="font-size:22px;font-weight:700;color:{TEXT};">{'Our Plan' if who == 'Together' else 'Your Plan'}</div>

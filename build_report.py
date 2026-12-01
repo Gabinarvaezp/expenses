@@ -477,6 +477,46 @@ def main():
         + ov_row('Cozy House saved' if hh_o else 'Saved', usd(O['cozy'] + pots_u), sv_cap, PURPLE) + subs
         + ('' if hh_o else ov_row('Free money', fm_val, fm_cap, fm_col)) + '</table>')
 
+    # money in vs out with debts: what is left after spending and saving, against what that person owes (red when short)
+    debts_html = ''
+    pdebts = [d for d in ((((debts.get('plan') or {}).get('people') or {}).get(person) or {}).get('debts') or [])
+              if not d.get('paid_off') and float(d.get('balance') or 0) > 0] if (not who and not year_mode) else []
+    if not who and not year_mode and O['n_inc'] and pdebts:
+        RED_BG, GREEN_BG = '#FDECEC', '#EAF6EF'
+        saved_u = O['cozy'] + sum(x['usd'] for x in O['pots'])
+        after = O['inc'] - O['fixed'] - O['variable'] - saved_u - O['debts']
+        owed = sum(float(d['balance']) for d in pdebts)
+        gap = after - owed
+        def is_card(d): return 'credit' in (str(d.get('kind', '')) + ' ' + str(d.get('name', ''))).lower() or 'tarjeta' in str(d.get('name', '')).lower()
+        due = sum(float(d['balance']) if is_card(d) else min(float(d.get('cuota') or 0), float(d['balance'])) for d in pdebts)
+        due_list = [(f'the {e(d["name"]).lower()} in full' if is_card(d) else f'the {e(d["name"]).lower()} installment') + f' ({usd0(float(d["balance"]) if is_card(d) else min(float(d.get("cuota") or 0), float(d["balance"])))})' for d in pdebts]
+        due_parts = ', '.join(due_list[:-1]) + (' and ' if len(due_list) > 1 else '') + due_list[-1]
+        free_after = after - due
+        def mrow(label, val, color=TEXT, bg='', cap=''):
+            return (f'<tr><td style="padding:8px 10px;font-size:14px;color:{TEXT};{bg}">{label}' + (f'<div style="font-size:12px;color:{MUTED};margin-top:2px;">{cap}</div>' if cap else '') + '</td>'
+                    f'<td align="right" valign="top" style="padding:8px 10px;font-size:16px;font-weight:800;color:{color};white-space:nowrap;{bg}">{val}</td></tr>')
+        tbl = (mrow('Money in', usd(O['inc']), DOWN, cap=inc_cap)
+               + mrow('Spent', '&minus;' + usd(O['fixed'] + O['variable']), cap=f'Fixed {usd0(O["fixed"])} &middot; variable {usd0(O["variable"])}')
+               + (mrow('Saved', '&minus;' + usd(saved_u), PURPLE) if saved_u else '')
+               + (mrow('Already paid to debts', '&minus;' + usd(O['debts'])) if O['debts'] else '')
+               + mrow('<b>Left after spending and saving</b>', usd(after), DOWN if after >= 0 else UP, 'border-top:1px solid #DADDE2;')
+               + (mrow('Debts you still owe', '&minus;' + usd(owed), UP, cap=' &middot; '.join(f'{e(d["name"])} {usd0(float(d["balance"]))}' for d in pdebts)) if pdebts else '')
+               + mrow('<b>' + ('Short if you paid every debt today' if gap < 0 else 'Left if you paid every debt today') + '</b>', usd(abs(gap)), UP if gap < 0 else DOWN,
+                      f'background:{RED_BG if gap < 0 else GREEN_BG};'))
+        if pdebts:
+            first = (f'Good news: what you earned covers this month&rsquo;s debt payments. Pay {due_parts}, and {usd0(free_after)} is still yours to use.'
+                     if free_after >= 0 else
+                     f'This month&rsquo;s debt payments ({due_parts}) are {usd0(-free_after)} more than what is left. Pay the credit card first, keep extras small, and log every payment.')
+            df = ((((debts.get('plan') or {}).get('people') or {}).get(person) or {}).get('debt_free_month'))
+            second = f' Keep this pace and you are debt-free by {mname(df)}.' if df else ''
+            if gap < 0: second += f' Your debts are bigger than one month&rsquo;s leftover, so it takes a couple of steady months to clear them.'
+        else:
+            first, second = f'You spent and saved {usd0(-after)} more than you earned this month. Next month, keep variable spending under {usd0(max(0, O["variable"] + after))}.', ''
+        advice = (f'<div style="margin-top:12px;padding:10px 12px;border-radius:6px;background:#F5EEFB;font-size:13px;color:{TEXT};line-height:1.5;">'
+                  f'<b style="color:{PURPLE};">Advice:</b> {first}{second}</div>')
+        debts_html = card('Money In vs. Debts', f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{tbl}</table>' + advice,
+                          f'What you earned in {mname(month)} against what you spent, saved and owe')
+
     wrapped_block = wrapped_html(rows, sav, debts, person, month) if year_mode else ''
     title = ((f'Cozy House {month} Wrapped' if who else f'{person}’s {month} Wrapped') if year_mode
              else ('Cozy House' if who else f'{person}’s Report'))
@@ -487,8 +527,9 @@ def main():
     rate_note = f' Gabby’s pesos converted at {cop(rate)} per US dollar (TRM).' if (rate and person != 'Jorgie') else ''
     pre = f'{"The household" if who else "You"} spent {usd(S["total"])} in {mname(month)}.'
 
-    out = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} &middot; {mname(month)}</title></head>
-<body style="margin:0;padding:0;background:{BG};font-family:{FONT};">
+    out = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light"><title>{title} &middot; {mname(month)}</title>
+<style>:root{{color-scheme:light only;supported-color-schemes:light;}} body,table,td{{background-color:inherit;}}</style></head>
+<body style="margin:0;padding:0;background:{BG};color:{TEXT};font-family:{FONT};">
 <div style="display:none;max-height:0;overflow:hidden;">{pre}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{BG};"><tr><td align="center" style="padding:24px 10px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:{BG};">
@@ -510,6 +551,7 @@ def main():
   {wrapped_block}
   {'' if wrapped_block else kpis}
   {overview_html}
+  {debts_html}
   {card('Spending by Category', pie, 'Daily spending ' + span, center=True)}
   {card('Month by Month', monthly, 'Total spent each month' + ('' if year_mode else ' · ' + mname(month) + ' in color'), center=True)}
   {analysis_html}
