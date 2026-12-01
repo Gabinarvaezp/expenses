@@ -502,6 +502,50 @@ select.dash-select, .ex-range .dash-select { min-width: 190px; font-size: 15px; 
   .ex-dp-seg { width: 100%; box-sizing: border-box; }
   .ex-dp-seg button { flex: 1; text-align: center; padding: 9px 8px; }
 }
+
+/* ===== each person's own color ===== */
+.ex-app { --accent: #2F5D50; --accent-ink: #1F3D33; --accent-soft: #E6EFEB; --accent-grad: linear-gradient(135deg, #1F3D33 0%, #2F5D50 100%); }
+.ex-app[data-per="Gabby"] { --accent: #C94A60; --accent-ink: #8E2F45; --accent-soft: #FCEBEE; --accent-grad: linear-gradient(135deg, #7E2A40 0%, #C94A60 100%); }
+.ex-app[data-per="Jorgie"] { --accent: #2F7FB8; --accent-ink: #1B4F78; --accent-soft: #E6F0F8; --accent-grad: linear-gradient(135deg, #163F60 0%, #2F7FB8 100%); }
+.ex-eyebrow { color: var(--accent); }
+.ex-nav button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+.ex-an-card { background: var(--accent-grad); }
+.ex-catf-chip[aria-pressed="true"] { background: var(--accent-ink); }
+.ex-app[data-per="Gabby"] .ex-ov-box.save, .ex-app[data-per="Jorgie"] .ex-ov-box.save { --ov-c: var(--accent); }
+.ex-app[data-per="Gabby"] .ex-ov-box.save .ex-ov-val, .ex-app[data-per="Jorgie"] .ex-ov-box.save .ex-ov-val { color: var(--accent-ink); }
+.ex-app[data-per="Gabby"] .ex-logo, .ex-app[data-per="Jorgie"] .ex-logo { background: var(--accent-ink); }
+.ex-ins { gap: 0; }
+.ex-ins-big { font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: var(--accent-ink); }
+.ex-ins-big small { font-size: 14px; font-weight: 600; color: var(--ex-muted); letter-spacing: 0; }
+.ex-ins-cap { font-size: 12.5px; color: var(--ex-muted); margin: 4px 0 14px; }
+.ex-ins-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid #F2EEE8; font-size: 14px; }
+.ex-ins-line b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ex-ins-line.muted b { color: var(--ex-muted); font-weight: 600; }
+.ex-ins-line.neg b { color: var(--ex-up); }
+.ex-ins-line .sw { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 8px; }
+.ex-ins-bar { height: 10px; border-radius: 6px; background: #F1EEE8; overflow: hidden; margin-top: 4px; }
+.ex-ins-bar > div { height: 100%; border-radius: 6px; background: var(--accent); }
+.ex-ins-bar > div.neg { background: var(--ex-up); }
+.ex-ins-bar.thin { height: 6px; margin: 6px 0 3px; }
+.ex-ins-top { padding: 8px 0; }
+.ex-ins-top .hd { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.ex-ins-top .nm { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-ins-top b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ex-ins-top .cat { font-size: 12px; color: var(--ex-muted); }
+.ex-ck { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F2EEE8; font-size: 14px; }
+.ex-ck .ic { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.ex-ck.ok .ic { background: #E6F4EC; color: #2E8B62; } .ex-ck.todo .ic { background: #FFF1DC; color: #B26B00; }
+.ex-ck .k { font-weight: 600; } .ex-ck .v { color: var(--ex-muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.ex-ck.todo .v { color: #B26B00; font-weight: 600; }
+.ex-ck-foot { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 13.5px; font-weight: 600; }
+.ex-ck-foot.ok { background: #E6F4EC; color: #23704F; } .ex-ck-foot.todo { background: #FFF1DC; color: #8A5300; }
+.ex-ins-split { display: flex; gap: 3px; height: 16px; margin: 2px 0 12px; } .ex-ins-split > div { border-radius: 8px; min-width: 4px; }
+.ex-ins-split .f, .ex-ins-line .sw.f { background: #C9CFC9; } .ex-ins-split .v, .ex-ins-line .sw.v { background: var(--accent); }
+.ex-ins-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -6px; }
+.ex-ins-chips span { font-size: 12.5px; padding: 6px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); }
+.ex-ins-chips b { font-weight: 700; }
+@container (max-width: 1050px) { .ex-ins { grid-column: span 12; } }
+@container (max-width: 760px) { .ex-nav button[aria-pressed="true"] { background: var(--accent-ink); color: #fff; } .ex-ins-big { font-size: 26px; } }
 </style>
 </head>
 <body>
@@ -595,6 +639,8 @@ select.dash-select, .ex-range .dash-select { min-width: 190px; font-size: 15px; 
         <ul class="ex-analysis-text" data-draw="anText" data-source="analysis" data-field="text"><li>—</li></ul>
       </div>
     </section>
+
+    <section class="ex-grid" id="insights" data-draw="insights"></section>
 
     <section class="ex-grid">
       <div class="ex-card ex-span5" id="spending-by-month">
@@ -840,7 +886,7 @@ window.exU = (function () {
     tip.style.left = Math.max(0, Math.min(e.clientX - b.left + 12, el.clientWidth - tip.offsetWidth)) + 'px';
     tip.style.top = (e.clientY - b.top + 14) + 'px';
   }
-  const ALL = ['eyebrow','pageTitle','selMonth','dTotal','vTotal','cTotal','dVar','vVar','cVarN','dFixed','vFixed','cFixedN','dTop','vTop','cTop','savTitle','savTotal','savPeople','dpBody','tIncome','monthly','monthlyLegend','pie','anTitle','anText','who','heat','tFixed','tVar','ovTitle','overview','myDebts'];
+  const ALL = ['insights','eyebrow','pageTitle','selMonth','dTotal','vTotal','cTotal','dVar','vVar','cVarN','dFixed','vFixed','cFixedN','dTop','vTop','cTop','savTitle','savTotal','savPeople','dpBody','tIncome','monthly','monthlyLegend','pie','anTitle','anText','who','heat','tFixed','tVar','ovTitle','overview','myDebts'];
   function redraw() { ALL.forEach((n) => dash.draw(n)); }
   function pickMonth(m) { window.exMonth = m; redraw(); }
   return { monthName, usd, usd0, cop, copK, usdK, pct, enc, PERSON, PIE, LINE, per, isCop, suf, money, rows, months, years, month, isYear, inPeriod, sumRow, where, catColors, tipAt, redraw, pickMonth };
@@ -860,7 +906,7 @@ window.exU = (function () {
       document.querySelectorAll('.ex-app').forEach((el) => el.classList.toggle('ex-planmode', plan));
       if (!plan) window.exPer = b.getAttribute('data-per');
       const single = U.per() !== 'Household';
-      document.querySelectorAll('.ex-app').forEach((el) => el.classList.toggle('ex-single', single));
+      document.querySelectorAll('.ex-app').forEach((el) => { el.classList.toggle('ex-single', single); el.dataset.per = plan ? 'plan' : U.per(); });
       document.querySelectorAll('#who-spent-what').forEach((el) => { el.hidden = single; });
       
       U.redraw();
@@ -869,7 +915,7 @@ window.exU = (function () {
   });
   dash.onData(() => {
     const single = U.per() !== 'Household';
-    document.querySelectorAll('.ex-app').forEach((el) => el.classList.toggle('ex-single', single));
+    document.querySelectorAll('.ex-app').forEach((el) => { el.classList.toggle('ex-single', single); el.dataset.per = U.per(); });
     document.querySelectorAll('#who-spent-what').forEach((el) => { el.hidden = single; });
     
   });
@@ -1778,6 +1824,104 @@ window.exSaveGlance = function (who) {
   dash.draw('tFixed', table('Fixed', false));
   dash.draw('tVar', table('Variable', true));
   dash.draw('tIncome', table('Income', false));
+})();
+</script>
+<script>
+// ---------- at a glance: pace, top purchases, month checklist ----------
+(function () {
+  const U = window.exU;
+  const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; };
+  const today = () => { const d = new Date(Date.now() - 5 * 3600e3); return { m: d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'), day: d.getUTCDate() }; };
+  dash.draw('insights', (root) => {
+    root.replaceChildren();
+    const m = U.month(), p = U.per();
+    if (!m || U.isYear(m) || window.exView === 'plan') { root.style.display = 'none'; return; }
+    const gab = p === 'Gabby', single = p !== 'Household';
+    const ex = U.rows('expenses').filter((e) => e.month === m && (p === 'Household' || e.person === p));
+    if (!ex.length) { root.style.display = 'none'; return; }
+    root.style.display = '';
+    const val = (e) => gab ? Number(e.amount_cop) : Number(e.amount_usd);
+    const fmt = (v) => gab ? U.cop(Math.round(v)) : U.usd0(v);
+    const spend = ex.filter((e) => e.type !== 'Income' && !e.from_free), vari = spend.filter((e) => e.type === 'Variable');
+    const income = ex.filter((e) => e.type === 'Income');
+    const sum = (xs) => xs.reduce((a, e) => a + val(e), 0);
+    const [yy, mm] = m.split('-').map(Number), days = new Date(yy, mm, 0).getDate();
+    const t = today(), isNow = m === t.m, elapsed = isNow ? Math.max(1, t.day) : days;
+    root.append(el('h2', 'ex-section-h', 'At a glance'));
+
+    // 1. pace
+    const pc = el('div', 'ex-card ex-span4 ex-ins');
+    pc.append(el('h2', '', 'Pace'));
+    const perDay = sum(vari) / elapsed;
+    const big = el('div', 'ex-ins-big', fmt(perDay)); big.append(el('small', '', ' a day'));
+    pc.append(big, el('div', 'ex-ins-cap', 'average variable spending · day ' + elapsed + ' of ' + days));
+    const line = (k, v, cls) => { const r = el('div', 'ex-ins-line' + (cls ? ' ' + cls : '')); r.append(el('span', '', k), el('b', '', v)); pc.append(r); };
+    line('Variable so far', fmt(sum(vari)));
+    if (isNow && elapsed < days) line('On track for', fmt(perDay * days), 'muted');
+    const inc = sum(income), out = sum(spend);
+    if (inc > 0) {
+      const pct = Math.round(out / inc * 100);
+      line('Income spent', pct + '%', pct > 100 ? 'neg' : '');
+      const bar = el('div', 'ex-ins-bar'); const f = el('div'); f.style.width = Math.min(100, pct) + '%'; if (pct > 100) f.classList.add('neg'); bar.append(f); pc.append(bar);
+    } else line('Income spent', 'log income to see it', 'muted');
+    root.append(pc);
+
+    // 2. biggest purchases
+    const tp = el('div', 'ex-card ex-span4 ex-ins');
+    tp.append(el('h2', '', 'Biggest purchases'));
+    const top = vari.slice().sort((a, b) => val(b) - val(a)).slice(0, 5), mx = top.length ? val(top[0]) : 1;
+    const colors = U.catColors();
+    top.forEach((e) => {
+      const r = el('div', 'ex-ins-top');
+      const hd = el('div', 'hd'); const nm = el('span', 'nm', e.item); hd.append(nm, el('b', '', fmt(val(e)))); r.append(hd);
+      const bar = el('div', 'ex-ins-bar thin'); const f = el('div'); f.style.width = Math.max(3, val(e) / mx * 100) + '%'; f.style.background = colors[e.category] || 'var(--accent)'; bar.append(f);
+      r.append(bar, el('div', 'cat', e.category)); tp.append(r);
+    });
+    if (!top.length) tp.append(el('div', 'ex-ins-cap', 'No variable spending yet'));
+    root.append(tp);
+
+    // 3. checklist (personal) or where the money goes (Cozy House)
+    const ck = el('div', 'ex-card ex-span4 ex-ins');
+    if (single) {
+      ck.append(el('h2', '', 'Month checklist'));
+      const item = (ok, k, v) => { const r = el('div', 'ex-ck ' + (ok ? 'ok' : 'todo')); r.append(el('span', 'ic', ok ? '✓' : '!'), el('span', 'k', k), el('span', 'v', v)); ck.append(r); };
+      if (p === 'Jorgie') {
+        for (const job of ['Target', 'Valet']) {
+          const xs = income.filter((e) => String(e.item).toLowerCase().includes(job.toLowerCase()));
+          item(xs.length > 0, job + ' paychecks', xs.length ? xs.length + ' · ' + U.usd0(sum(xs)) : 'not logged');
+        }
+        const other = income.filter((e) => !/target|valet/i.test(e.item));
+        if (other.length) item(true, 'Other income', U.usd0(sum(other)));
+      } else item(income.length > 0, 'Income', income.length ? income.length + (income.length === 1 ? ' payment · ' : ' payments · ') + fmt(inc) : 'not logged');
+      const dd = dash.data('debts'), D = dd.status === 'ok' && dd.data ? dd.data : {};
+      const plan = D.plan && D.plan.people ? D.plan.people[p] : null;
+      (D.accounts || []).filter((a) => (a.owner || 'Jorgie') === p).forEach((a) => {
+        const pd = plan && (plan.debts || []).find((x) => x.id === a.id);
+        if (pd && pd.paid_off) { item(true, a.name, 'paid off'); return; }
+        const pays = (D.payments || []).filter((x) => x.debt_id === a.id && x.month === m);
+        const amt = pays.reduce((s, x) => s + Number(x.amount || 0), 0);
+        item(pays.length > 0, a.name + ' payment', pays.length ? U.usd0(amt) + ' paid' : 'not logged');
+      });
+      const autos = ex.filter((e) => e.origin === 'auto');
+      if (autos.length) item(true, 'Automatic debits', autos.length + ' applied');
+      const sv = U.rows('savings').find((r) => r.month === m && r.person === p);
+      const cozy = (dash.data('savings_entries').data || []).filter((x) => x.person === p && x.month === m && x.kind === 'Monthly saving');
+      item(cozy.length > 0, 'Cozy House saving', cozy.length ? (gab ? U.cop(cozy.reduce((s, x) => s + Number(x.amount_cop), 0)) : U.usd0(cozy.reduce((s, x) => s + Number(x.amount_usd), 0))) : 'skipped');
+      const todo = ck.querySelectorAll('.ex-ck.todo').length;
+      ck.append(el('div', 'ex-ck-foot ' + (todo ? 'todo' : 'ok'), todo ? todo + (todo === 1 ? ' thing' : ' things') + ' to log before the monthly report' : 'All set for the monthly report'));
+      void sv;
+    } else {
+      ck.append(el('h2', '', 'Where our money goes'));
+      const fixed = sum(spend.filter((e) => e.type === 'Fixed')), v = sum(vari), all = fixed + v || 1;
+      const seg = el('div', 'ex-ins-split'); [['Home & bills (fixed)', fixed, 'f'], ['Day to day (variable)', v, 'v']].forEach(([k, x, c]) => { const s = el('div', c); s.style.flex = String(x || 0.0001); seg.append(s); });
+      ck.append(seg);
+      [['Home & bills (fixed)', fixed, 'f'], ['Day to day (variable)', v, 'v']].forEach(([k, x, c]) => { const r = el('div', 'ex-ins-line'); const l = el('span', ''); l.append(el('i', 'sw ' + c), document.createTextNode(k)); r.append(l, el('b', '', fmt(x) + ' · ' + Math.round(x / all * 100) + '%')); ck.append(r); });
+      const cats = {}; vari.forEach((e) => { cats[e.category] = (cats[e.category] || 0) + val(e); });
+      const topc = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      if (topc.length) { ck.append(el('div', 'ex-ins-cap', 'Top shared categories')); const w = el('div', 'ex-ins-chips'); topc.forEach(([c, x]) => { const s = el('span', '', c + ' '); s.append(el('b', '', fmt(x))); w.append(s); }); ck.append(w); }
+    }
+    root.append(ck);
+  });
 })();
 </script>
 <script>
