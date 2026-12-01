@@ -546,6 +546,46 @@ select.dash-select, .ex-range .dash-select { min-width: 190px; font-size: 15px; 
 .ex-ins-chips b { font-weight: 700; }
 @container (max-width: 1050px) { .ex-ins { grid-column: span 12; } }
 @container (max-width: 760px) { .ex-nav button[aria-pressed="true"] { background: var(--accent-ink); color: #fff; } .ex-ins-big { font-size: 26px; } }
+
+/* ===== Cozy House fund ===== */
+.ex-fund { gap: 22px; }
+.ex-fund-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+.ex-fund-main .lbl, .ex-fund-next .lbl { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ex-muted); }
+.ex-fund-main .big { font-size: 44px; font-weight: 800; letter-spacing: -.035em; color: #1F3D33; line-height: 1.1; margin-top: 6px; }
+.ex-fund-main .sub { font-size: 14px; color: #2E8B62; font-weight: 600; margin-top: 6px; }
+.ex-fund-next { display: flex; flex-direction: column; gap: 2px; background: #E6EFEB; border-radius: 18px; padding: 16px 20px; min-width: 200px; }
+.ex-fund-next b { font-size: 28px; font-weight: 800; letter-spacing: -.02em; color: #1F3D33; }
+.ex-fund-next .when { font-size: 13.5px; font-weight: 600; color: #2F5D50; }
+.ex-fund-next .togo { font-size: 12.5px; color: var(--ex-muted); }
+.ex-fund-track { position: relative; height: 18px; border-radius: 10px; background: #EFEBE4; margin: 6px 0 26px; }
+.ex-fund-track .fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, #2F5D50, #4E8C77); }
+.ex-fund-track .mk { position: absolute; top: -5px; bottom: -5px; width: 2px; background: #1F3D33; transform: translateX(-1px); }
+.ex-fund-track .mk span { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); font-size: 11.5px; font-weight: 700; color: #4A5550; white-space: nowrap; }
+.ex-fund-track .mk:last-child span { left: auto; right: 0; transform: none; }
+.ex-fund-track .mk.floor { background: #C8473F; } .ex-fund-track .mk.floor span { color: #C8473F; }
+.ex-fund-track .mk.done { background: #2E8B62; }
+.ex-fund-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.ex-fund-facts > div { background: #F7F5F1; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+.ex-fund-facts span { font-size: 12px; color: var(--ex-muted); font-weight: 600; }
+.ex-fund-facts b { font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.ex-fund-facts .ok b { color: #2E8B62; } .ex-fund-facts .neg b { color: #C8473F; }
+.ex-fund-buys .hd { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ex-muted); margin-bottom: 6px; }
+.ex-fund-buys .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #F2EEE8; }
+.ex-fund-buys .row small { display: block; font-size: 12px; color: var(--ex-muted); font-weight: 500; margin-top: 2px; }
+.ex-fund-buys .amt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* ===== alerts ===== */
+.ex-alerts h2 { display: flex; align-items: center; gap: 10px; }
+.ex-alerts h2 .ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+.ex-alerts.good h2 .ic { background: #E6F4EC; color: #2E8B62; } .ex-alerts.bad h2 .ic { background: #FDECEA; color: #C8473F; }
+.ex-al { display: grid; grid-template-columns: 10px 1fr; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid #F2EEE8; }
+.ex-al:first-of-type { border-top: 0; padding-top: 0; }
+.ex-al .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
+.ex-al.good .dot { background: #2E8B62; } .ex-al.bad .dot { background: #C8473F; } .ex-al.watch .dot { background: #D99A3D; } .ex-al.info .dot { background: #8A958F; }
+.ex-al .tx { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; color: var(--ex-muted); }
+.ex-al .tx b { font-size: 14.5px; color: var(--ex-text); }
+.ex-al.bad .tx b { color: #A8362F; }
+.ex-al-empty { font-size: 13.5px; color: var(--ex-muted); }
+@container (max-width: 760px) { .ex-fund-main .big { font-size: 36px; } .ex-fund-next { width: 100%; box-sizing: border-box; } .ex-alerts { grid-column: span 12; } .ex-fund-facts { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -590,6 +630,8 @@ select.dash-select, .ex-range .dash-select { min-width: 190px; font-size: 15px; 
       </div>
     </section>
 
+    <section class="ex-grid" id="alerts" data-draw="alerts"></section>
+
     <section class="ex-grid" id="my-debts" style="display:none">
       <h2 class="ex-section-h">Savings &amp; debts</h2>
       <div class="ex-span12" data-draw="myDebts" data-source="debts"></div>
@@ -597,13 +639,7 @@ select.dash-select, .ex-range .dash-select { min-width: 190px; font-size: 15px; 
 
     <section class="ex-grid" id="savings">
       <h2 class="ex-section-h">Cozy House fund</h2>
-      <div class="ex-card ex-span12 ex-sav-card" id="savings-total">
-        <div class="ex-sav-wrap">
-          <div class="ex-sav-total"><span class="ex-sav-label" data-draw="savTitle">Cozy House Savings</span></div>
-          <div class="ex-sav-num" data-draw="savTotal" data-source="savings"></div>
-          <div class="ex-sav-bars" data-draw="savPeople" data-source="savings"></div>
-        </div>
-      </div>
+      <div class="ex-span12" data-draw="fund" data-source="savings"></div>
     </section>
 
     <section class="ex-grid" id="debt-plan">
@@ -886,7 +922,7 @@ window.exU = (function () {
     tip.style.left = Math.max(0, Math.min(e.clientX - b.left + 12, el.clientWidth - tip.offsetWidth)) + 'px';
     tip.style.top = (e.clientY - b.top + 14) + 'px';
   }
-  const ALL = ['insights','eyebrow','pageTitle','selMonth','dTotal','vTotal','cTotal','dVar','vVar','cVarN','dFixed','vFixed','cFixedN','dTop','vTop','cTop','savTitle','savTotal','savPeople','dpBody','tIncome','monthly','monthlyLegend','pie','anTitle','anText','who','heat','tFixed','tVar','ovTitle','overview','myDebts'];
+  const ALL = ['fund','alerts','insights','eyebrow','pageTitle','selMonth','dTotal','vTotal','cTotal','dVar','vVar','cVarN','dFixed','vFixed','cFixedN','dTop','vTop','cTop','savTitle','savTotal','savPeople','dpBody','tIncome','monthly','monthlyLegend','pie','anTitle','anText','who','heat','tFixed','tVar','ovTitle','overview','myDebts'];
   function redraw() { ALL.forEach((n) => dash.draw(n)); }
   function pickMonth(m) { window.exMonth = m; redraw(); }
   return { monthName, usd, usd0, cop, copK, usdK, pct, enc, PERSON, PIE, LINE, per, isCop, suf, money, rows, months, years, month, isYear, inPeriod, sumRow, where, catColors, tipAt, redraw, pickMonth };
@@ -1921,6 +1957,140 @@ window.exSaveGlance = function (who) {
       if (topc.length) { ck.append(el('div', 'ex-ins-cap', 'Top shared categories')); const w = el('div', 'ex-ins-chips'); topc.forEach(([c, x]) => { const s = el('span', '', c + ' '); s.append(el('b', '', fmt(x))); w.append(s); }); ck.append(w); }
     }
     root.append(ck);
+  });
+})();
+</script>
+<script>
+// ---------- Cozy House fund (goal, floor, house purchases) and alerts ----------
+(function () {
+  const U = window.exU;
+  const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; };
+  const usd0 = (v) => (v < 0 ? '-$' : '$') + d3.format(',.0f')(Math.abs(Math.round(v)));
+  const k = (v) => '$' + (v >= 1000 ? Math.round(v / 1000) + 'K' : Math.round(v));
+  const D = () => { const d = dash.data('debts'); return d.status === 'ok' && d.data ? d.data : {}; };
+  const SE = () => { const d = dash.data('savings_entries'); return d.status === 'ok' ? d.data : []; };
+  const prevMonth = (m) => { let [y, mm] = m.split('-').map(Number); mm -= 1; if (!mm) { mm = 12; y -= 1; } return y + '-' + String(mm).padStart(2, '0'); };
+  const nowM = () => { const d = new Date(Date.now() - 5 * 3600e3); return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0'); };
+
+  dash.draw('fund', (root) => {
+    root.replaceChildren();
+    const es = SE(); if (!es.length) return;
+    const debts = D(), plan = debts.plan && debts.plan.people ? debts.plan.people.Together : null;
+    const fund = plan && plan.fund, floor = Number((debts.settings || {}).house_floor_usd || 0);
+    const bal = es.reduce((a, e) => a + Number(e.amount_usd || 0), 0);
+    const goals = ((plan && plan.goals) || []).filter((g) => g.uses_cozy_fund).sort((a, b) => a.target - b.target);
+    const next = goals.find((g) => g.remaining > 0);
+    const max = Math.max(bal, ...goals.map((g) => g.target), floor * 2, 1);
+    const card = el('div', 'ex-card ex-fund');
+    const top = el('div', 'ex-fund-top');
+    const left = el('div', 'ex-fund-main');
+    left.append(el('div', 'lbl', 'Cozy House fund'), el('div', 'big', usd0(bal)));
+    if (fund) left.append(el('div', 'sub', '+' + usd0(fund.monthly_in) + ' going in every month'));
+    top.append(left);
+    if (next) {
+      const nb = el('div', 'ex-fund-next');
+      nb.append(el('span', 'lbl', 'Next goal'), el('b', '', k(next.target)), el('span', 'when', (next.fund_reach_month || next.reach_month) ? 'Reached ' + U.monthName(next.fund_reach_month || next.reach_month) : ''), el('span', 'togo', usd0(next.remaining) + ' to go'));
+      top.append(nb);
+    }
+    card.append(top);
+    // progress track with the floor and the milestones
+    const track = el('div', 'ex-fund-track'); const fill = el('div', 'fill'); fill.style.width = Math.min(100, bal / max * 100) + '%'; track.append(fill);
+    const mark = (v, txt, cls) => { const m = el('div', 'mk ' + (cls || '')); m.style.left = Math.min(100, v / max * 100) + '%'; m.append(el('span', '', txt)); track.append(m); };
+    if (floor) mark(floor, 'Floor ' + k(floor), 'floor');
+    goals.forEach((g) => mark(g.target, k(g.target), g.remaining <= 0 ? 'done' : ''));
+    card.append(track);
+    // facts
+    const facts = el('div', 'ex-fund-facts');
+    const fact = (lbl, v, cls) => { const f = el('div', cls || ''); f.append(el('span', '', lbl), el('b', '', v)); facts.append(f); };
+    if (floor) fact('Never below ' + k(floor), bal >= floor ? '✓ ' + usd0(bal - floor) + ' above' : usd0(floor - bal) + ' under', bal >= floor ? 'ok' : 'neg');
+    goals.forEach((g) => fact(k(g.target) + ' goal', g.remaining <= 0 ? '✓ Reached' : (g.fund_reach_month ? U.monthName(g.fund_reach_month) : Math.round(g.pct) + '%')));
+    const by = {}; es.forEach((e) => { by[e.person] = (by[e.person] || 0) + Number(e.amount_usd || 0); });
+    fact('From Gabby', usd0(by.Gabby || 0)); fact('From Jorgie', usd0(by.Jorgie || 0));
+    card.append(facts);
+    // what the fund paid for the house
+    const buys = es.filter((e) => e.kind === 'Withdrawal').sort((a, b) => b.month.localeCompare(a.month));
+    if (buys.length) {
+      const bx = el('div', 'ex-fund-buys'); bx.append(el('div', 'hd', 'Invested in the house'));
+      buys.forEach((e) => { const r = el('div', 'row'); const l = el('span', ''); l.append(el('b', '', e.item || 'House purchase'), el('small', '', U.monthName(e.month) + ' · ' + e.person)); r.append(l, el('b', 'amt', (e.currency === 'COP' ? U.cop(-e.amount_cop) + ' · ' : '') + usd0(-e.amount_usd))); bx.append(r); });
+      card.append(bx);
+    }
+    root.append(card);
+  });
+
+  dash.draw('alerts', (root) => {
+    root.replaceChildren();
+    const m = U.month(), p = U.per();
+    if (!m || U.isYear(m) || window.exView === 'plan') { root.style.display = 'none'; return; }
+    const gab = p === 'Gabby', hh = p === 'Household';
+    const mine = (e) => hh || e.person === p;
+    const all = U.rows('expenses');
+    const ex = all.filter((e) => e.month === m && mine(e)), prev = all.filter((e) => e.month === prevMonth(m) && mine(e));
+    const val = (e) => gab ? Number(e.amount_cop) : Number(e.amount_usd);
+    const fmt = (v) => gab ? U.cop(Math.round(v)) : usd0(v);
+    const vari = ex.filter((e) => e.type === 'Variable' && !e.from_free), pvari = prev.filter((e) => e.type === 'Variable' && !e.from_free);
+    const sum = (xs) => xs.reduce((a, e) => a + val(e), 0);
+    const V = sum(vari);
+    const good = [], bad = [];
+    const add = (list, lvl, title, text) => list.push({ lvl, title, text });
+    // house purchases from the Cozy House fund
+    const es = SE().filter((e) => e.month === m && mine(e));
+    es.filter((e) => e.kind === 'Withdrawal').forEach((e) => add(good, 'good', 'Investing in our home', (e.item || 'A house purchase') + ' · ' + (e.currency === 'COP' ? U.cop(-e.amount_cop) : usd0(-e.amount_usd)) + ' from the Cozy House fund'));
+    const cozy = es.filter((e) => e.kind === 'Monthly saving' || e.kind === 'Extra saving');
+    if (cozy.length) add(good, 'good', 'Cozy House saving done', (gab ? U.cop(cozy.reduce((a, e) => a + Number(e.amount_cop), 0)) : usd0(cozy.reduce((a, e) => a + Number(e.amount_usd), 0))) + ' went to the house fund' + (hh ? ' together' : '') + ' this month');
+    if (hh) {
+      const debts = D(), floor = Number((debts.settings || {}).house_floor_usd || 0);
+      const bal = SE().reduce((a, e) => a + Number(e.amount_usd || 0), 0);
+      if (floor) (bal >= floor ? good : bad).push({ lvl: bal >= floor ? 'good' : 'bad', title: bal >= floor ? 'House fund above the floor' : 'House fund under the floor', text: usd0(bal) + ' saved · the floor is ' + usd0(floor) });
+    }
+    // spent on each other (Hubby / Wifey)
+    if (!hh) {
+      const cat = gab ? 'Hubby' : 'Wifey', who = gab ? 'Jorgie' : 'Gabby';
+      const xs = vari.filter((e) => e.category === cat);
+      if (xs.length) add(good, 'info', 'Spent on ' + who, fmt(sum(xs)) + ' across ' + xs.length + (xs.length === 1 ? ' purchase' : ' purchases') + ' (' + xs.map((e) => e.item).join(', ') + ')');
+    }
+    // eating out
+    const rest = vari.filter((e) => e.category === 'Restaurants'), rs = sum(rest), rShare = V ? rs / V : 0;
+    if (rest.length >= 8 || rShare >= 0.3) add(bad, 'bad', 'Lots of eating out', rest.length + ' times · ' + fmt(rs) + ' (' + Math.round(rShare * 100) + '% of variable)');
+    else if (rest.length >= 5) add(bad, 'watch', 'Eating out adds up', rest.length + ' times · ' + fmt(rs) + ' this month');
+    // beers, bars and drinks
+    const drinks = vari.filter((e) => /beer|cerveza|\bbar\b|bars|drinks?|trago|pola|club|liquor|wine|vino/i.test(e.item + ' ' + e.raw_line));
+    const ds = sum(drinks), dUsd = drinks.reduce((a, e) => a + Number(e.amount_usd), 0);
+    if (drinks.length >= 4 || dUsd >= 80) add(bad, 'bad', 'Too many beers & bars', drinks.length + ' times · ' + fmt(ds));
+    else if (drinks.length >= 2) add(bad, 'watch', 'Beers & bars', drinks.length + ' times · ' + fmt(ds) + ' this month');
+    // going out
+    const fun = vari.filter((e) => e.category === 'Entertainment');
+    if (fun.length >= 4) add(bad, 'watch', 'Many outings', fun.length + ' outings · ' + fmt(sum(fun)));
+    // big one-off
+    const big = vari.slice().sort((a, b) => val(b) - val(a))[0];
+    if (big && V && val(big) / V >= 0.2 && vari.length > 3) add(bad, 'info', 'One-off purchase', big.item + ' · ' + fmt(val(big)) + ' (' + Math.round(val(big) / V * 100) + '% of variable)');
+    // vs last month
+    const PV = sum(pvari);
+    if (PV > 0) { const ch = (V - PV) / PV; if (ch <= -0.1) add(good, 'good', 'Spending less than last month', 'Variable ' + fmt(V) + ' vs ' + fmt(PV) + ' (' + Math.round(ch * 100) + '%)'); else if (ch >= 0.2) add(bad, 'watch', 'Spending more than last month', 'Variable ' + fmt(V) + ' vs ' + fmt(PV) + ' (+' + Math.round(ch * 100) + '%)'); }
+    // personal: income and money left
+    if (!hh) {
+      const inc = ex.filter((e) => e.type === 'Income'), I = sum(inc);
+      const spent = sum(ex.filter((e) => e.type !== 'Income' && !e.from_free));
+      if (!inc.length) add(bad, 'watch', 'No income logged yet', p === 'Jorgie' ? 'Add Target + [amount] and Valet + [amount] to the note' : 'Add your pay with a + to the note');
+      else if (spent <= I * 0.8) add(good, 'good', 'Spending under income', fmt(spent) + ' spent of ' + fmt(I) + ' that came in');
+      else if (spent > I) add(bad, 'bad', 'Spent more than came in', fmt(spent) + ' spent · ' + fmt(I) + ' came in');
+      const debts = D(), pl = debts.plan && debts.plan.people ? debts.plan.people[p] : null;
+      ((pl && pl.debts) || []).filter((d) => !d.paid_off).forEach((d) => {
+        const paid = (debts.payments || []).filter((x) => x.debt_id === d.id && x.month === m).reduce((a, x) => a + Number(x.amount), 0);
+        if (paid > 0) add(good, 'good', d.name + ' payment logged', usd0(paid) + ' paid this month');
+        else if (m === nowM()) add(bad, 'watch', d.name + ' payment missing', usd0(d.balance) + ' owed · no payment logged this month');
+      });
+    }
+    if (!good.length && !bad.length) { root.style.display = 'none'; return; }
+    root.style.display = '';
+    root.append(el('h2', 'ex-section-h', 'Alerts'));
+    const col = (title, list, cls, empty) => {
+      const c = el('div', 'ex-card ex-span6 ex-alerts ' + cls); const h = el('h2', ''); h.append(el('span', 'ic', cls === 'good' ? '✓' : '!'), document.createTextNode(title)); c.append(h);
+      if (!list.length) c.append(el('div', 'ex-al-empty', empty));
+      const order = { bad: 0, watch: 1, info: 2, good: 3 };
+      list.sort((a, b) => order[a.lvl] - order[b.lvl]).forEach((a) => { const r = el('div', 'ex-al ' + a.lvl); const t = el('div', 'tx'); t.append(el('b', '', a.title), el('span', '', a.text)); r.append(el('i', 'dot'), t); c.append(r); });
+      return c;
+    };
+    root.append(col('Going well', good, 'good', 'Nothing to celebrate yet this month'), col('Watch out', bad, 'bad', 'All good — nothing to watch'));
   });
 })();
 </script>
